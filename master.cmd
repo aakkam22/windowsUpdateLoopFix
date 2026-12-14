@@ -1,8 +1,14 @@
 @echo off
 
+:: The original script works once some other required updates have been installed.
+:: Where necessary, some code has been added/removed/replaced by myself, blocksaffinity.
+:: This code has been marked with a :: comment instead of a REM comment.
+:: Everything else is largely unchanged property of aakkam22.
+::  - blocksaffinity
+
 REM NAME: Windows Update Loop Fix
-REM VERSION: 5.0
-REM BUILD DATE: 17 December 2019
+REM VERSION: 6.0
+REM BUILD DATE: 14 December 2026
 REM AUTHOR: aakkam22
 
 REM check for elevated privileges
@@ -57,7 +63,7 @@ echo.
 echo Windows Update Loop Fix
 echo Version 5.0
 echo.
-echo This script was written to fix the "Checking for Updates" loop that occurs on
+echo This script was written to fix any Windows Update bugs and issues that occur on
 echo Windows 7 systems.
 echo.
 echo Please choose an option:
