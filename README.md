@@ -31,7 +31,7 @@ To install these updates or run this script, you should have Windows 7 with Serv
 
 ## Instructions
 
-1. Download the latest release from [here](https://github.com/aakkam22/windowsUpdateLoopFix/releases)
+1. Download the latest release from [here](https://github.com/blocksaffinity/Windows7UpdateFix/releases)
 2. Exit any running applications
 3. Double-click the UpdateFix.exe file and follow the instructions
 
@@ -71,11 +71,11 @@ After the final restart, "cleanup.cmd" deletes the files in the C:\packages fold
 
 * With the sunset of Windows 7, version 5.0 is likely the last version, unless a bug needs to be fixed.
 
-* See [FAQ.md](https://github.com/aakkam22/windowsUpdateLoopFix/blob/master/FAQ.md) for a list of frequently encountered problems and solutions.
+* See [FAQ.md](https://github.com/blocksaffinity/Windows7UpdateFix/blob/master/FAQ.md) for a list of frequently encountered problems and solutions.
 
-* See [CHANGELOG.md](https://github.com/aakkam22/windowsUpdateLoopFix/blob/master/CHANGELOG.md) for development history.
+* See [CHANGELOG.md](https://github.com/blocksaffinity/Windows7UpdateFix/blob/master/CHANGELOG.md) for development history.
 
-* For all other feedback, please [open an issue](https://github.com/aakkam22/windowsUpdateLoopFix/issues/new) on the GitHub repository. Include error codes, screen-shots, and system details.
+* For all other feedback, please [open an issue](https://github.com/blocksaffinity/Windows7UpdateFix/issues/new) on the GitHub repository. Include error codes, screen-shots, and system details.
 
 ## Terms of Use
 
