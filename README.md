@@ -69,7 +69,7 @@ After the final restart, "cleanup.cmd" deletes the files in the C:\packages fold
 
 ## Help
 
-* With the sunset of Windows 7, version 5.0 is likely the last version, unless a bug needs to be fixed.
+* With the sunset of Windows 7, version 6.0.0 is likely the last version, unless a bug needs to be fixed.
 
 * See [FAQ.md](https://github.com/blocksaffinity/Windows7UpdateFix/blob/master/FAQ.md) for a list of frequently encountered problems and solutions.
 
