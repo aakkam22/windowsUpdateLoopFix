@@ -14,7 +14,14 @@ This script was written to automate the process. It is divided into three stages
 
 1. Downloads the updates and resets all Windows Update components
 2. Installs the latest Windows Update Agent
-3. Installs KB3020369 and KB3172605
+3. Checks for and installs KB4490628, KB4474419, KB3020369 and KB3172605 as needed
+
+Stage 3 installs the March 2019 servicing stack update (KB4490628) before the
+September 2019 SHA-2 update (KB4474419). It restarts and resumes between these
+prerequisites before installing the original updates. Installed KBs are detected
+through the Windows hotfix inventory and skipped. Update packages are checked
+for presence and a minimum plausible size before installation; Windows servicing
+validates package signatures during installation.
 
 You can download and install the updates yourself, but running the script ensures that any previous Windows Update issues are cleared out before the updates are applied, and that the packages are installed in the correct order.
 
