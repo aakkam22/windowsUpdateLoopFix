@@ -1,8 +1,8 @@
 @echo off
 
 REM NAME: Windows Update Loop Fix
-REM VERSION: 5.0
-REM BUILD DATE: 17 December 2019
+REM VERSION: 6.0
+REM BUILD DATE: 15 December 2026
 REM AUTHOR: aakkam22
 
 REM check for elevated privileges
@@ -57,7 +57,7 @@ echo.
 echo Windows Update Loop Fix
 echo Version 5.0
 echo.
-echo This script was written to fix the "Checking for Updates" loop that occurs on
+echo This script was written to fix any Windows Update bugs and issues that occur on
 echo Windows 7 systems.
 echo.
 echo Please choose an option:
@@ -185,6 +185,13 @@ bitsadmin /transfer wua http://download.windowsupdate.com/windowsupdate/redist/s
 	if %errorlevel% NEQ 0 set downErr=true && echo Download failed.
 echo.
 
+:: Download servicing-stack and SHA-2 prerequisites
+echo Downloading servicing stack and SHA-2 prerequisites...
+bitsadmin /transfer kb4490628 http://download.windowsupdate.com/c/msdownload/update/software/secu/2019/03/windows6.1-kb4490628-x86_3cdb3df55b9cd7ef7fcb24fc4e237ea287ad0992.msu "%systemdrive%\packages\4490628.msu" >nul 2>&1
+if errorlevel 1 set downErr=true
+bitsadmin /transfer kb4474419 http://download.windowsupdate.com/c/msdownload/update/software/secu/2019/09/windows6.1-kb4474419-v3-x86_0f687d50402790f340087c576886501b3223bec6.msu "%systemdrive%\packages\4474419.msu" >nul 2>&1
+if errorlevel 1 set downErr=true
+
 echo Copying script files...
 xcopy /v /y updates.cmd %systemdrive%\packages >nul 2>&1
 xcopy /v /y cleanup.cmd %systemdrive%\packages >nul 2>&1
@@ -192,7 +199,8 @@ xcopy /v /y cleanup.cmd %systemdrive%\packages >nul 2>&1
 REM take a count of the files in the packages directory to make sure all files are present
 set cnt=0
 for %%A in (%systemdrive%\packages\*) do set /a cnt+=1
-	if %cnt% NEQ 5 set downErr=true
+:: Include prerequisite packages in download validation
+if %cnt% LSS 7 set downErr=true
 echo.
 
 if %downErr%==true goto downFail
@@ -230,6 +238,13 @@ bitsadmin /transfer wua http://download.windowsupdate.com/windowsupdate/redist/s
 	if %errorlevel% NEQ 0 set downErr=true && echo Download failed.
 echo.
 
+:: Download servicing-stack and SHA-2 prerequisites
+echo Downloading servicing stack and SHA-2 prerequisites...
+bitsadmin /transfer kb4490628 http://download.windowsupdate.com/c/msdownload/update/software/secu/2019/03/windows6.1-kb4490628-x64_d3de52d6987f7c8bdc2c015dca69eac96047c76e.msu "%systemdrive%\packages\4490628.msu" >nul 2>&1
+if errorlevel 1 set downErr=true
+bitsadmin /transfer kb4474419 http://download.windowsupdate.com/c/msdownload/update/software/secu/2019/09/windows6.1-kb4474419-v3-x64_b5614c6cea5cb4e198717789633dca16308ef79c.msu "%systemdrive%\packages\4474419.msu" >nul 2>&1
+if errorlevel 1 set downErr=true
+
 echo Copying script files...
 xcopy /v /y updates.cmd %systemdrive%\packages >nul 2>&1
 xcopy /v /y cleanup.cmd %systemdrive%\packages >nul 2>&1
@@ -237,7 +252,8 @@ xcopy /v /y cleanup.cmd %systemdrive%\packages >nul 2>&1
 REM take a count of the files in the packages directory to make sure all files are present
 set cnt=0
 for %%A in (%systemdrive%\packages\*) do set /a cnt+=1
-	if %cnt% NEQ 5 set downErr=true
+:: Include prerequisite packages in download validation
+if %cnt% LSS 7 set downErr=true
 echo.
 
 if %downErr%==true goto downFail

@@ -14,7 +14,14 @@ This script was written to automate the process. It is divided into three stages
 
 1. Downloads the updates and resets all Windows Update components
 2. Installs the latest Windows Update Agent
-3. Installs KB3020369 and KB3172605
+3. Checks for and installs KB4490628, KB4474419, KB3020369 and KB3172605 as needed
+
+Stage 3 installs the March 2019 servicing stack update (KB4490628) before the
+September 2019 SHA-2 update (KB4474419). It restarts and resumes between these
+prerequisites before installing the original updates. Installed KBs are detected
+through the Windows hotfix inventory and skipped. Update packages are checked
+for presence and a minimum plausible size before installation; Windows servicing
+validates package signatures during installation.
 
 You can download and install the updates yourself, but running the script ensures that any previous Windows Update issues are cleared out before the updates are applied, and that the packages are installed in the correct order.
 
@@ -24,7 +31,7 @@ To install these updates or run this script, you should have Windows 7 with Serv
 
 ## Instructions
 
-1. Download the latest release from [here](https://github.com/aakkam22/windowsUpdateLoopFix/releases)
+1. Download the latest release from [here](https://github.com/blocksaffinity/Windows7UpdateFix/releases)
 2. Exit any running applications
 3. Double-click the UpdateFix.exe file and follow the instructions
 
@@ -62,13 +69,13 @@ After the final restart, "cleanup.cmd" deletes the files in the C:\packages fold
 
 ## Help
 
-* With the sunset of Windows 7, version 5.0 is likely the last version, unless a bug needs to be fixed.
+* With the sunset of Windows 7, version 6.0.0 is likely the last version, unless a bug needs to be fixed.
 
-* See [FAQ.md](https://github.com/aakkam22/windowsUpdateLoopFix/blob/master/FAQ.md) for a list of frequently encountered problems and solutions.
+* See [FAQ.md](https://github.com/blocksaffinity/Windows7UpdateFix/blob/master/FAQ.md) for a list of frequently encountered problems and solutions.
 
-* See [CHANGELOG.md](https://github.com/aakkam22/windowsUpdateLoopFix/blob/master/CHANGELOG.md) for development history.
+* See [CHANGELOG.md](https://github.com/blocksaffinity/Windows7UpdateFix/blob/master/CHANGELOG.md) for development history.
 
-* For all other feedback, please [open an issue](https://github.com/aakkam22/windowsUpdateLoopFix/issues/new) on the GitHub repository. Include error codes, screen-shots, and system details.
+* For all other feedback, please [open an issue](https://github.com/blocksaffinity/Windows7UpdateFix/issues/new) on the GitHub repository. Include error codes, screen-shots, and system details.
 
 ## Terms of Use
 

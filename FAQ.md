@@ -1,6 +1,6 @@
 # FAQ
 
-#### Don't see your problem? [Open an issue](https://github.com/aakkam22/windowsUpdateLoopFix/issues/new) on the GitHub repository.
+#### Don't see your problem? [Open an issue](https://github.com/blocksaffinity/Windows7UpdateFix/issues/new) on the GitHub repository.
 
 ## Stage 3 hangs when installing the updates
 
