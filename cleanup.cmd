@@ -1,8 +1,8 @@
 @echo off
 
 REM NAME: Windows Update Loop Fix
-REM VERSION: 5.0
-REM BUILD DATE: 17 December 2019
+REM VERSION: 6.0
+REM BUILD DATE: 15 December 2026
 REM AUTHOR: aakkam22
 
 REM Function to elevate privileges
@@ -59,7 +59,7 @@ goto summary
 :summary
 set screen=Summary
 call :printHeader
-:: BEGIN blocksaffinity: verify Windows Update and BITS service state
+:: Verify Windows Update and BITS service state
 echo Checking Windows Update and BITS services...
 sc query bits | findstr /i "RUNNING" >nul || net start bits >nul 2>&1
 sc query bits | findstr /i "RUNNING" >nul
@@ -68,7 +68,6 @@ sc query wuauserv | findstr /i "RUNNING" >nul || net start wuauserv >nul 2>&1
 sc query wuauserv | findstr /i "RUNNING" >nul
 if errorlevel 1 (echo ERROR: Windows Update is not running. Check the service configuration and system event log.) else (echo Windows Update service is running.)
 echo.
-:: END blocksaffinity: verify Windows Update and BITS service state
 echo The script has finished running. You can now check for Windows Updates. 
 echo.
 echo Please be patient when checking for updates for the first time. 

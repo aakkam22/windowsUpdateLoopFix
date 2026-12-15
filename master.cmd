@@ -1,14 +1,8 @@
 @echo off
 
-:: The original script works once some other required updates have been installed.
-:: Where necessary, some code has been added/removed/replaced by myself, blocksaffinity.
-:: This code has been marked with a :: comment instead of a REM comment.
-:: Everything else is largely unchanged property of aakkam22.
-::  - blocksaffinity
-
 REM NAME: Windows Update Loop Fix
 REM VERSION: 6.0
-REM BUILD DATE: 14 December 2026
+REM BUILD DATE: 15 December 2026
 REM AUTHOR: aakkam22
 
 REM check for elevated privileges
@@ -191,11 +185,10 @@ bitsadmin /transfer wua http://download.windowsupdate.com/windowsupdate/redist/s
 	if %errorlevel% NEQ 0 set downErr=true && echo Download failed.
 echo.
 
-:: BEGIN blocksaffinity: download servicing-stack and SHA-2 prerequisites
+:: Download servicing-stack and SHA-2 prerequisites
 echo Downloading servicing stack and SHA-2 prerequisites...
 bitsadmin /transfer kb4490628 http://download.windowsupdate.com/c/msdownload/update/software/secu/2019/03/windows6.1-kb4490628-x86_3cdb3df55b9cd7ef7fcb24fc4e237ea287ad0992.msu "%systemdrive%\packages\4490628.msu" >nul 2>&1
 if errorlevel 1 set downErr=true
-:: END blocksaffinity: download servicing-stack and SHA-2 prerequisites
 bitsadmin /transfer kb4474419 http://download.windowsupdate.com/c/msdownload/update/software/secu/2019/09/windows6.1-kb4474419-v3-x86_0f687d50402790f340087c576886501b3223bec6.msu "%systemdrive%\packages\4474419.msu" >nul 2>&1
 if errorlevel 1 set downErr=true
 
@@ -206,9 +199,8 @@ xcopy /v /y cleanup.cmd %systemdrive%\packages >nul 2>&1
 REM take a count of the files in the packages directory to make sure all files are present
 set cnt=0
 for %%A in (%systemdrive%\packages\*) do set /a cnt+=1
-:: BEGIN blocksaffinity: include prerequisite packages in download validation
+:: Include prerequisite packages in download validation
 if %cnt% LSS 7 set downErr=true
-:: END blocksaffinity: include prerequisite packages in download validation
 echo.
 
 if %downErr%==true goto downFail
@@ -246,11 +238,10 @@ bitsadmin /transfer wua http://download.windowsupdate.com/windowsupdate/redist/s
 	if %errorlevel% NEQ 0 set downErr=true && echo Download failed.
 echo.
 
-:: BEGIN blocksaffinity: download servicing-stack and SHA-2 prerequisites
+:: Download servicing-stack and SHA-2 prerequisites
 echo Downloading servicing stack and SHA-2 prerequisites...
 bitsadmin /transfer kb4490628 http://download.windowsupdate.com/c/msdownload/update/software/secu/2019/03/windows6.1-kb4490628-x64_d3de52d6987f7c8bdc2c015dca69eac96047c76e.msu "%systemdrive%\packages\4490628.msu" >nul 2>&1
 if errorlevel 1 set downErr=true
-:: END blocksaffinity: download servicing-stack and SHA-2 prerequisites
 bitsadmin /transfer kb4474419 http://download.windowsupdate.com/c/msdownload/update/software/secu/2019/09/windows6.1-kb4474419-v3-x64_b5614c6cea5cb4e198717789633dca16308ef79c.msu "%systemdrive%\packages\4474419.msu" >nul 2>&1
 if errorlevel 1 set downErr=true
 
@@ -261,9 +252,8 @@ xcopy /v /y cleanup.cmd %systemdrive%\packages >nul 2>&1
 REM take a count of the files in the packages directory to make sure all files are present
 set cnt=0
 for %%A in (%systemdrive%\packages\*) do set /a cnt+=1
-:: BEGIN blocksaffinity: include prerequisite packages in download validation
+:: Include prerequisite packages in download validation
 if %cnt% LSS 7 set downErr=true
-:: END blocksaffinity: include prerequisite packages in download validation
 echo.
 
 if %downErr%==true goto downFail

@@ -1,8 +1,8 @@
 @echo off
 
 REM NAME: Windows Update Loop Fix
-REM VERSION: 5.0
-REM BUILD DATE: 17 December 2019
+REM VERSION: 6.0
+REM BUILD DATE: 15 December 2026
 REM AUTHOR: aakkam22
 
 REM Function to elevate privileges
@@ -47,7 +47,7 @@ REM determine whether the system is 32 or 64-bit
 :determineArc
 reg Query "HKLM\Hardware\Description\System\CentralProcessor\0" | find /i "x86" > NUL && set arc=32BIT || set arc=64BIT >nul 2>&1
 
-:: BEGIN blocksaffinity: verify packages, detect installed updates, and apply prerequisites safely
+:: Verify packages, detect installed updates, and apply prerequisites safely
 	if %arc%==32BIT set cabArch=x86
 	if %arc%==64BIT set cabArch=x64
 
@@ -125,7 +125,6 @@ goto fatal
 echo No further changes will be made. Press any key to exit.
 pause>nul
 exit /b 1
-:: END blocksaffinity: verify packages, detect installed updates, and apply prerequisites safely
 
 :updateHeader
 set screen=Stage 3 of 3 (Installing Updates)
